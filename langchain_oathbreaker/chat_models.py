@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from collections.abc import AsyncIterator, Callable, Iterator, Mapping, Sequence
 from operator import itemgetter
@@ -672,6 +673,20 @@ class ChatOathbreaker(BaseChatOpenAI):
             [convert_to_openai_tool(tool) for tool in tools] if tools else None
         )
         return count_tokens_approximately(messages, tools=formatted)
+
+    def get_num_tokens(self, text: str) -> int:
+        """Estimate how many tokens `text` will use.
+
+        The same estimate as `get_num_tokens_from_messages`, about four characters
+        to a token. Nothing is downloaded or sent.
+
+        Args:
+            text: The text to count.
+
+        Returns:
+            The estimated number of tokens.
+        """
+        return math.ceil(len(text) / 4)
 
     def bind_tools(
         self,
