@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-oathbreaker"
+dynamic = ["version"]
+description = "LangChain chat model for Oathbreaker AI: abliterated GLM, DeepSeek and Kimi models through a prepaid, OpenAI-compatible API."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<4.0"
+authors = [{ name = "Oathbreaker (Formacha LLC)", email = "support@oathbreaker.ai" }]
+maintainers = [{ name = "Oathbreaker (Formacha LLC)", email = "support@oathbreaker.ai" }]
+keywords = [
+    "langchain",
+    "langgraph",
+    "oathbreaker",
+    "llm",
+    "chat-model",
+    "abliterated",
+    "openai-compatible",
+    "glm",
+    "deepseek",
+    "kimi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "langchain-core>=1.8.5,<2.0.0",
+    "langchain-openai>=1.8.5,<2.0.0",
+]
+
+[project.urls]
+Homepage = "https://oathbreaker.ai"
+Documentation = "https://oathbreaker.ai/docs"
+Repository = "https://github.com/Oathbreaker-AI/langchain-oathbreaker"
+Issues = "https://github.com/Oathbreaker-AI/langchain-oathbreaker/issues"
+Changelog = "https://github.com/Oathbreaker-AI/langchain-oathbreaker/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=1.0",
+    "pytest-socket>=0.7",
+    "langchain-tests>=1.2.0,<2.0.0",
+    "langchain>=1.5.0,<2.0.0",
+]
+lint = ["ruff>=0.9"]
+typing = ["mypy>=1.13"]
+
+[tool.hatch.version]
+path = "langchain_oathbreaker/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_oathbreaker"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/langchain_oathbreaker",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests/unit_tests"]
+markers = [
+    "live: sends requests to https://oathbreaker.ai. Tests that need a key spend credit.",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF", "PT", "D"]
+ignore = [
+    "D105", # magic methods need no docstring
+    "D107", # __init__ is described on the class
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]

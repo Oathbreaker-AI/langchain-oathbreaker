@@ -1,0 +1,54 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mondays 09:17 UTC: compare the model table with the live model list.
+    - cron: "17 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --group test --group lint --group typing
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy langchain_oathbreaker
+      # The unit tests talk to a stand-in on this machine and nothing else.
+      - run: uv run pytest --allow-hosts=127.0.0.1,localhost
+
+  oldest-supported:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.11"
+      - run: uv sync --group test --resolution lowest-direct
+      - run: uv run pytest --allow-hosts=127.0.0.1,localhost
+
+  model-list:
+    # Needs no API key and sends no billable request.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - run: uv sync --group test
+      - run: uv run pytest tests/integration_tests/test_model_list.py

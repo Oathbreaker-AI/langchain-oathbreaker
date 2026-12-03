@@ -1,0 +1,51 @@
+name: Release
+
+# Publishes to PyPI when a GitHub release is published. The release's tag
+# (for example v0.1.0) must match the package version in langchain_oathbreaker/_version.py.
+#
+# Uses PyPI trusted publishing: no API token is stored in this repository.
+# One-time setup, before the first release: at
+# https://pypi.org/manage/account/publishing/ add a pending publisher with
+#   PyPI project name: langchain-oathbreaker
+#   Owner:             Oathbreaker-AI
+#   Repository name:   langchain-oathbreaker
+#   Workflow name:     release.yml
+#   Environment name:  pypi
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build and publish to PyPI
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/langchain-oathbreaker/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' langchain_oathbreaker/_version.py)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version."
+            exit 1
+          fi
+
+      # The tests talk to a stand-in on this machine and nothing else.
+      - run: uv sync --group test
+      - run: uv run pytest --allow-hosts=127.0.0.1,localhost
+
+      # Built and published in one job, so no workflow artifacts are stored.
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
