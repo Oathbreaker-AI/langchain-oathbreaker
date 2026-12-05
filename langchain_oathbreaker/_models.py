@@ -37,7 +37,7 @@ _MODELS: dict[str, _Model] = {
         "Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576, "low"
     ),
     "oathbreaker-qwen4-35b-a3b": _Model(
-        "Oathbreaker Qwen4 — 35B-A3B Abliterated", 32_768, 24_576, "low"
+        "Oathbreaker Qwen4 — 35B-A3B Abliterated", 65_536, 24_576, "low"
     ),
 }
 
