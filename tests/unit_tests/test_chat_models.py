@@ -168,6 +168,10 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     assert profile["tool_calling"] is True
     assert profile["image_inputs"] is False
     assert ChatOathbreaker(model="a-model-added-later", api_key="k").profile in (None, {})
+    qwen4 = ChatOathbreaker(model="oathbreaker-qwen4-35b-a3b", api_key="k").profile
+    assert qwen4 is not None
+    assert qwen4["max_input_tokens"] == 32_768
+    assert qwen4["max_output_tokens"] == 24_576
 
 
 # One answer
