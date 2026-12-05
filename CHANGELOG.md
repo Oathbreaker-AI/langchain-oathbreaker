@@ -2,7 +2,7 @@
 
 ## 0.1.1 (2026-12-05)
 
-- Adds `oathbreaker-qwen4-35b-a3b` (Qwen4-35B-A3B Abliterated) to the model table: 65,536-token context, 24,576 max output, `low` reasoning by default, as `GET /v1/models` reports.
+- Adds `oathbreaker-qwen4-35b-a3b` (Qwen4-35B-A3B Abliterated) to the model table: 32,768-token context, 24,576 max output, `low` reasoning by default, as `GET /v1/models` reports.
 
 ## 0.1.0 (2026-12-03)
 
