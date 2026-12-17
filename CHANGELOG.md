@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-17)
+
+- `oathbreaker-deepseek-v4.1-flash`: 262,144-token context (was 65,536), and the model list now names it "Oathbreaker DeepSeek — V4.1 Flash Abliterated".
+- Adds `oathbreaker-deepseek-v4.1-flash-1214` (DeepSeek V4.1 Flash 1214 Abliterated) to the model table: 262,144-token context and 32,768 max output, as `GET /v1/models` reports.
+- The profile no longer gives a default reasoning effort. With `reasoning_effort` left out, GLM-5.3 and Kimi K3.1 Pro now run at high effort on a request without tools and at low effort on an agent request, and the other models use their own default, so no model has one fixed default to report.
+
 ## 0.1.1 (2026-12-05)
 
 - Adds `oathbreaker-qwen4-35b-a3b` (Qwen4-35B-A3B Abliterated) to the model table: 65,536-token context, 24,576 max output, `low` reasoning by default, as `GET /v1/models` reports.

@@ -39,8 +39,9 @@ print(model.invoke("Reply with exactly: Oathbreaker connected.").content)
 |---|---|---|
 | `oathbreaker-glm-5.3` | 131,072 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 131,072 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash` | 65,536 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash` | 262,144 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | 65,536 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-1214` | 262,144 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 65,536 tokens | 24,576 |
 

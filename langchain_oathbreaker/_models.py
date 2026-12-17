@@ -17,27 +17,32 @@ class _Model(NamedTuple):
     name: str
     context_length: int
     max_output_tokens: int
-    # The reasoning effort the API uses when a request names none. `None` where
-    # the API leaves the choice to the model.
+    # The reasoning effort the API uses when a request names none, if that is one
+    # fixed level. `None` where it is not: GLM-5.3 and Kimi K3.1 Pro run at high
+    # effort without tools and at low effort on an agent request, and the other
+    # models use their own default.
     default_effort: str | None
 
 
 _MODELS: dict[str, _Model] = {
-    "oathbreaker-glm-5.3": _Model("Oathbreaker — GLM-5.3 Abliterated", 131_072, 32_768, "low"),
+    "oathbreaker-glm-5.3": _Model("Oathbreaker — GLM-5.3 Abliterated", 131_072, 32_768, None),
     "oathbreaker-glm-5.3-flash": _Model(
-        "Oathbreaker Flash — GLM-5.3 Flash Abliterated", 131_072, 32_768, "low"
+        "Oathbreaker Flash — GLM-5.3 Flash Abliterated", 131_072, 32_768, None
     ),
     "oathbreaker-deepseek-v4.1-flash": _Model(
-        "Oathbreaker DeepSeek — V4.1 Flash 1017 Abliterated", 65_536, 32_768, None
+        "Oathbreaker DeepSeek — V4.1 Flash Abliterated", 262_144, 32_768, None
     ),
     "oathbreaker-deepseek-v4.1-flash-fast": _Model(
         "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated", 65_536, 32_768, None
     ),
+    "oathbreaker-deepseek-v4.1-flash-1214": _Model(
+        "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated", 262_144, 32_768, None
+    ),
     "oathbreaker-kimi-k3.1-pro": _Model(
-        "Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576, "low"
+        "Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576, None
     ),
     "oathbreaker-qwen4-35b-a3b": _Model(
-        "Oathbreaker Qwen4 — 35B-A3B Abliterated", 65_536, 24_576, "low"
+        "Oathbreaker Qwen4 — 35B-A3B Abliterated", 65_536, 24_576, None
     ),
 }
 

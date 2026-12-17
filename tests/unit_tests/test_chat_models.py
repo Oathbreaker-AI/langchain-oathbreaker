@@ -172,6 +172,20 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     assert qwen4 is not None
     assert qwen4["max_input_tokens"] == 65_536
     assert qwen4["max_output_tokens"] == 24_576
+    for deepseek in ("oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"):
+        profile = ChatOathbreaker(model=deepseek, api_key="k").profile
+        assert profile is not None
+        assert profile["max_input_tokens"] == 262_144
+        assert profile["max_output_tokens"] == 32_768
+    # No model has one fixed default effort, so none is claimed.
+    for model_id in (
+        "oathbreaker-glm-5.3",
+        "oathbreaker-kimi-k3.1-pro",
+        "oathbreaker-qwen4-35b-a3b",
+    ):
+        profile = ChatOathbreaker(model=model_id, api_key="k").profile
+        assert profile is not None
+        assert "reasoning_effort_default" not in profile
 
 
 # One answer
