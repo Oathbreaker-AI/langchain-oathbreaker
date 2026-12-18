@@ -170,12 +170,12 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     assert ChatOathbreaker(model="a-model-added-later", api_key="k").profile in (None, {})
     qwen4 = ChatOathbreaker(model="oathbreaker-qwen4-35b-a3b", api_key="k").profile
     assert qwen4 is not None
-    assert qwen4["max_input_tokens"] == 65_536
+    assert qwen4["max_input_tokens"] == 524_288
     assert qwen4["max_output_tokens"] == 24_576
     for deepseek in ("oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"):
         profile = ChatOathbreaker(model=deepseek, api_key="k").profile
         assert profile is not None
-        assert profile["max_input_tokens"] == 262_144
+        assert profile["max_input_tokens"] == 524_288
         assert profile["max_output_tokens"] == 32_768
     # No model has one fixed default effort, so none is claimed.
     for model_id in (

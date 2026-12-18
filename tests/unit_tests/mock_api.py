@@ -39,25 +39,25 @@ NO_CREDIT_KEY = "test-key-without-credit"
 RATE_LIMITED_KEY = "test-key-over-the-rate-limit"
 
 MODELS = {
-    "oathbreaker-glm-5.3": ("Oathbreaker — GLM-5.3 Abliterated", 131_072, 32_768),
-    "oathbreaker-glm-5.3-flash": ("Oathbreaker Flash — GLM-5.3 Flash Abliterated", 131_072, 32_768),
+    "oathbreaker-glm-5.3": ("Oathbreaker — GLM-5.3 Abliterated", 1_048_576, 32_768),
+    "oathbreaker-glm-5.3-flash": ("Oathbreaker Flash — GLM-5.3 Flash Abliterated", 1_048_576, 32_768),
     "oathbreaker-deepseek-v4.1-flash": (
         "Oathbreaker DeepSeek — V4.1 Flash Abliterated",
-        262_144,
+        524_288,
         32_768,
     ),
     "oathbreaker-deepseek-v4.1-flash-fast": (
         "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated",
-        65_536,
+        524_288,
         32_768,
     ),
     "oathbreaker-deepseek-v4.1-flash-1214": (
         "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated",
-        262_144,
+        524_288,
         32_768,
     ),
     "oathbreaker-kimi-k3.1-pro": ("Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576),
-    "oathbreaker-qwen4-35b-a3b": ("Oathbreaker Qwen4 — 35B-A3B Abliterated", 65_536, 24_576),
+    "oathbreaker-qwen4-35b-a3b": ("Oathbreaker Qwen4 — 35B-A3B Abliterated", 524_288, 24_576),
 }
 
 REQUEST_FIELDS = {
