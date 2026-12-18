@@ -40,7 +40,11 @@ RATE_LIMITED_KEY = "test-key-over-the-rate-limit"
 
 MODELS = {
     "oathbreaker-glm-5.3": ("Oathbreaker — GLM-5.3 Abliterated", 1_048_576, 32_768),
-    "oathbreaker-glm-5.3-flash": ("Oathbreaker Flash — GLM-5.3 Flash Abliterated", 1_048_576, 32_768),
+    "oathbreaker-glm-5.3-flash": (
+        "Oathbreaker Flash — GLM-5.3 Flash Abliterated",
+        1_048_576,
+        32_768,
+    ),
     "oathbreaker-deepseek-v4.1-flash": (
         "Oathbreaker DeepSeek — V4.1 Flash Abliterated",
         524_288,
