@@ -26,6 +26,7 @@ class _Model(NamedTuple):
 
 _MODELS: dict[str, _Model] = {
     "oathbreaker-glm-5.3": _Model("Oathbreaker — GLM-5.3 Abliterated", 1_048_576, 32_768, None),
+    "oathbreaker-glm-5.4": _Model("Oathbreaker — GLM-5.4 Abliterated", 1_048_576, 32_768, None),
     "oathbreaker-glm-5.3-flash": _Model(
         "Oathbreaker Flash — GLM-5.3 Flash Abliterated", 1_048_576, 32_768, None
     ),

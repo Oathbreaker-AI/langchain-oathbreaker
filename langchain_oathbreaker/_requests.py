@@ -80,7 +80,7 @@ def _warn(message: str) -> None:
 
 
 def _text(content: Any, *, role: str) -> str | None:
-    """Join a message's text parts into one string. The models read text only."""
+    """Join a message's text parts into one string. This class sends text only."""
     if content is None or isinstance(content, str):
         return content
     if not isinstance(content, Sequence):
@@ -99,7 +99,7 @@ def _text(content: Any, *, role: str) -> str | None:
         else:
             kind = block.get("type") if isinstance(block, Mapping) else type(block).__name__
             msg = (
-                f"Oathbreaker models read text only, and this {role} message has a "
+                f"This class sends text only, and this {role} message has a "
                 f"{kind!r} part. Take images, audio and files out of the message."
             )
             raise UnsupportedByOathbreaker(msg)

@@ -172,6 +172,10 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     assert qwen4 is not None
     assert qwen4["max_input_tokens"] == 524_288
     assert qwen4["max_output_tokens"] == 24_576
+    glm54 = ChatOathbreaker(model="oathbreaker-glm-5.4", api_key="k").profile
+    assert glm54 is not None
+    assert glm54["max_input_tokens"] == 1_048_576
+    assert glm54["max_output_tokens"] == 32_768
     for deepseek in ("oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"):
         profile = ChatOathbreaker(model=deepseek, api_key="k").profile
         assert profile is not None
