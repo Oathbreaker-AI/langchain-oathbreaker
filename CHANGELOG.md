@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 (2026-12-26)
+
+- `oathbreaker-deepseek-v4.1-flash`, `oathbreaker-deepseek-v4.1-flash-fast` and `oathbreaker-deepseek-v4.1-flash-1214`: 1,048,576-token context (were 524,288), as `GET /v1/models` reports.
+
 ## 0.1.3 (2026-12-23)
 
 - Adds `oathbreaker-glm-5.4` (GLM-5.4 Abliterated) to the model table: 1,048,576-token context and 32,768 max output, as `GET /v1/models` reports.

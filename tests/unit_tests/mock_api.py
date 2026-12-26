@@ -48,17 +48,17 @@ MODELS = {
     ),
     "oathbreaker-deepseek-v4.1-flash": (
         "Oathbreaker DeepSeek — V4.1 Flash Abliterated",
-        524_288,
+        1_048_576,
         32_768,
     ),
     "oathbreaker-deepseek-v4.1-flash-fast": (
         "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated",
-        524_288,
+        1_048_576,
         32_768,
     ),
     "oathbreaker-deepseek-v4.1-flash-1214": (
         "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated",
-        524_288,
+        1_048_576,
         32_768,
     ),
     "oathbreaker-kimi-k3.1-pro": ("Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576),

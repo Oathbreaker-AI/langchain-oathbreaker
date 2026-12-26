@@ -18,9 +18,8 @@ class _Model(NamedTuple):
     context_length: int
     max_output_tokens: int
     # The reasoning effort the API uses when a request names none, if that is one
-    # fixed level. `None` where it is not: GLM-5.3 and Kimi K3.1 Pro run at high
-    # effort without tools and at low effort on an agent request, and the other
-    # models use their own default.
+    # fixed level this package should report. `None` leaves it to the API, which
+    # sets each model's default and can change it without a new release here.
     default_effort: str | None
 
 
@@ -31,13 +30,13 @@ _MODELS: dict[str, _Model] = {
         "Oathbreaker Flash — GLM-5.3 Flash Abliterated", 1_048_576, 32_768, None
     ),
     "oathbreaker-deepseek-v4.1-flash": _Model(
-        "Oathbreaker DeepSeek — V4.1 Flash Abliterated", 524_288, 32_768, None
+        "Oathbreaker DeepSeek — V4.1 Flash Abliterated", 1_048_576, 32_768, None
     ),
     "oathbreaker-deepseek-v4.1-flash-fast": _Model(
-        "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated", 524_288, 32_768, None
+        "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated", 1_048_576, 32_768, None
     ),
     "oathbreaker-deepseek-v4.1-flash-1214": _Model(
-        "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated", 524_288, 32_768, None
+        "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated", 1_048_576, 32_768, None
     ),
     "oathbreaker-kimi-k3.1-pro": _Model(
         "Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576, None

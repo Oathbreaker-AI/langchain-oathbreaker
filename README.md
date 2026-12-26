@@ -40,9 +40,9 @@ print(model.invoke("Reply with exactly: Oathbreaker connected.").content)
 | `oathbreaker-glm-5.3` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.4` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 1,048,576 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-1214` | 524,288 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-1214` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
 
@@ -55,7 +55,7 @@ for chunk in model.stream("Explain abliteration in two sentences."):
     print(chunk.text, end="", flush=True)
 ```
 
-The last chunk carries `usage_metadata` for the whole request. `ainvoke`, `astream` and `batch` work as on any LangChain chat model. The API runs at most 10 generations at once per account and starts at most 60 a minute, so give `batch` a limit: `model.batch(prompts, config={"max_concurrency": 5})`.
+The last chunk carries `usage_metadata` for the whole request. `ainvoke`, `astream` and `batch` work as on any LangChain chat model. The API runs at most 15 generations at once per account and starts at most 60 a minute, so give `batch` a limit: `model.batch(prompts, config={"max_concurrency": 5})`.
 
 ## Tool calling
 
@@ -164,7 +164,7 @@ Errors are the OpenAI SDK's: `openai.AuthenticationError` for a wrong key, `open
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. For retrieval, take the embedding model from another provider.
-- **Images, audio and files.** This class sends and receives text. `oathbreaker-glm-5.4` also reads images when you call the API directly.
+- **Images, audio and files.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` also reads images when you call the API directly.
 - **The Responses API through this class.** Oathbreaker has a Responses endpoint for Codex; this class always uses Chat Completions.
 
 ## Tests

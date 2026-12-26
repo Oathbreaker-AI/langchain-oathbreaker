@@ -179,9 +179,9 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     for deepseek in ("oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"):
         profile = ChatOathbreaker(model=deepseek, api_key="k").profile
         assert profile is not None
-        assert profile["max_input_tokens"] == 524_288
+        assert profile["max_input_tokens"] == 1_048_576
         assert profile["max_output_tokens"] == 32_768
-    # No model has one fixed default effort, so none is claimed.
+    # The API sets each model's default effort, so the package claims none.
     for model_id in (
         "oathbreaker-glm-5.3",
         "oathbreaker-kimi-k3.1-pro",
