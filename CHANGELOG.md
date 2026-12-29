@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 (2026-12-29)
+
+- Adds `oathbreaker-hy4.1-flash` (Hy4.1 Flash Abliterated) to the model table: 356,882-token context and 32,768 max output, as `GET /v1/models` reports.
+
 ## 0.1.4 (2026-12-26)
 
 - `oathbreaker-deepseek-v4.1-flash`, `oathbreaker-deepseek-v4.1-flash-fast` and `oathbreaker-deepseek-v4.1-flash-1214`: 1,048,576-token context (were 524,288), as `GET /v1/models` reports.

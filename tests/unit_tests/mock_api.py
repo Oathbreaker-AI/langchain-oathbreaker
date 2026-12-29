@@ -63,6 +63,7 @@ MODELS = {
     ),
     "oathbreaker-kimi-k3.1-pro": ("Oathbreaker Kimi — K3.1 Pro Abliterated", 524_288, 24_576),
     "oathbreaker-qwen4-35b-a3b": ("Oathbreaker Qwen4 — 35B-A3B Abliterated", 524_288, 24_576),
+    "oathbreaker-hy4.1-flash": ("Oathbreaker Hy — Hy4.1 Flash Abliterated", 356_882, 32_768),
 }
 
 REQUEST_FIELDS = {

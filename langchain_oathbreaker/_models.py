@@ -44,6 +44,9 @@ _MODELS: dict[str, _Model] = {
     "oathbreaker-qwen4-35b-a3b": _Model(
         "Oathbreaker Qwen4 — 35B-A3B Abliterated", 524_288, 24_576, None
     ),
+    "oathbreaker-hy4.1-flash": _Model(
+        "Oathbreaker Hy — Hy4.1 Flash Abliterated", 356_882, 32_768, None
+    ),
 }
 
 MODEL_IDS: tuple[str, ...] = tuple(_MODELS)
