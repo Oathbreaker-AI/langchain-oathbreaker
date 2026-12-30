@@ -176,6 +176,10 @@ def test_the_profile_tells_langchain_the_limits() -> None:
     assert hy41 is not None
     assert hy41["max_input_tokens"] == 356_882
     assert hy41["max_output_tokens"] == 32_768
+    glimmer = ChatOathbreaker(model="oathbreaker-muse-glimmer-1.5", api_key="k").profile
+    assert glimmer is not None
+    assert glimmer["max_input_tokens"] == 131_072
+    assert glimmer["max_output_tokens"] == 20_480
     glm54 = ChatOathbreaker(model="oathbreaker-glm-5.4", api_key="k").profile
     assert glm54 is not None
     assert glm54["max_input_tokens"] == 1_048_576
