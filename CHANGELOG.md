@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 (2026-12-30)
+
+- Adds `oathbreaker-muse-glimmer-1.5` (Muse Glimmer 1.5 Abliterated) to the model table: 131,072-token context and 20,480 max output, as `GET /v1/models` reports.
+
 ## 0.1.5 (2026-12-29)
 
 - Adds `oathbreaker-hy4.1-flash` (Hy4.1 Flash Abliterated) to the model table: 356,882-token context and 32,768 max output, as `GET /v1/models` reports.
