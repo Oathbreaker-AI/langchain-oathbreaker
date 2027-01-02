@@ -14,7 +14,7 @@ model = ChatOathbreaker(model="oathbreaker-glm-5.3", max_tokens=2048)
 print(model.invoke("Reply with exactly: Oathbreaker connected.").content)
 ```
 
-[Create an account](https://oathbreaker.ai/sign-up), add prepaid credit and create a key in your [dashboard](https://oathbreaker.ai/dashboard). Every request is billed per token at the rates on the [pricing page](https://oathbreaker.ai/pricing).
+[Create an account](https://oathbreaker.ai/sign-up), add prepaid credit and create a key in your [dashboard](https://oathbreaker.ai/dashboard). Every request is billed per token at the rates on the [pricing page](https://oathbreaker.ai/pricing). The [uncensored LLM API](https://oathbreaker.ai/uncensored-llm-api) page shows what whole jobs cost, from chat replies to a coding session.
 
 ## Why not `ChatOpenAI` with a base URL
 
